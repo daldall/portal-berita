@@ -3,11 +3,11 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\Profile;
 use App\Models\User;
 use Illuminate\Foundation\Auth\RegistersUsers;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
-use App\Models\Profile;
 
 class RegisterController extends Controller
 {
@@ -29,7 +29,7 @@ class RegisterController extends Controller
      *
      * @var string
      */
-    protected $redirectTo = '/';
+    protected $redirectTo = '/my-articles';
 
     /**
      * Create a new controller instance.
@@ -53,9 +53,9 @@ class RegisterController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
-            'bio' => ['required'],
-            'age' => ['required'],
-            'address' => ['required']
+            'age' => ['nullable', 'integer', 'min:12', 'max:120'],
+            'bio' => ['nullable', 'string', 'max:1000'],
+            'address' => ['nullable', 'string', 'max:255'],
         ]);
     }
 
@@ -68,17 +68,20 @@ class RegisterController extends Controller
     protected function create(array $data)
     {
         $user = User::create([
-            'name' => $data['name'],
-            'email' => $data['email'],
+            'name' => trim($data['name']),
+            'email' => trim($data['email']),
             'password' => Hash::make($data['password']),
+            'role' => 'member',
         ]);
-        
+
         Profile::create([
-            'bio' => $data['bio'],
-            'address' => $data['address'],
-            'age' => $data['age'],
-            'user_id' => $user->id
-            ]);
-            return $user;
+            'bio' => !empty($data['bio']) ? trim($data['bio']) : 'Kontributor pembaca portal berita.',
+            'address' => !empty($data['address']) ? trim($data['address']) : 'Indonesia',
+            'age' => !empty($data['age']) ? (int) $data['age'] : 25,
+            'photo_profile' => 'default.png',
+            'user_id' => $user->id,
+        ]);
+
+        return $user;
     }
 }

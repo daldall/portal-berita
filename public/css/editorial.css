@@ -1,0 +1,317 @@
+/* ==========================================================================
+   Editorial Tech & AI News Portal Stylesheet
+   Strict adherence to DESIGN.md and antislop guidelines
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+    --canvas: #FAF9F6;
+    --surface: #FFFFFF;
+    --ink: #121212;
+    --slate: #4B5563;
+    --zinc: #71717A;
+    --border: #E4E4E7;
+    --border-dark: #121212;
+    --vermilion: #C83E2B;
+    --ad-bg: #F4F4F5;
+
+    --font-serif: 'Newsreader', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* Base Styles */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography Utility Classes */
+.font-serif {
+    font-family: var(--font-serif);
+}
+
+.font-sans {
+    font-family: var(--font-sans);
+}
+
+.font-mono {
+    font-family: var(--font-mono);
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    color: var(--ink);
+    margin-top: 0;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+}
+
+/* Interactive Affordances (R-39, R-32) */
+a, button, [role="button"], input[type="submit"], input[type="checkbox"], label[for] {
+    cursor: pointer;
+}
+
+button:disabled, input:disabled, a[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 150ms ease;
+}
+
+a:hover {
+    color: var(--vermilion);
+}
+
+/* Visible Focus Indicator (WCAG AA & R-32) */
+:focus-visible {
+    outline: 2px solid var(--vermilion) !important;
+    outline-offset: 2px !important;
+}
+
+/* Hairline Dividers */
+.hairline-b {
+    border-bottom: 1px solid var(--border);
+}
+
+.hairline-t {
+    border-top: 1px solid var(--border);
+}
+
+.hairline-l {
+    border-left: 1px solid var(--border);
+}
+
+.hairline-r {
+    border-right: 1px solid var(--border);
+}
+
+.hairline-all {
+    border: 1px solid var(--border);
+}
+
+/* Kicker Badge (DESIGN.md) */
+.editorial-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--vermilion);
+    display: inline-block;
+}
+
+.editorial-timestamp {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--zinc);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* AdSense Slot Frame (Zero CLS, DESIGN.md) */
+.ad-slot-frame {
+    background-color: var(--ad-bg);
+    border: 1px solid var(--border);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.ad-slot-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--zinc);
+    text-align: center;
+    padding: 4px 8px;
+    background-color: var(--canvas);
+    border-bottom: 1px solid var(--border);
+    width: 100%;
+}
+
+/* Image Hover Zoom (DESIGN.md section 6) */
+.editorial-img-container {
+    overflow: hidden;
+    position: relative;
+    background-color: #E4E4E7;
+}
+
+.editorial-img-container img {
+    transition: transform 300ms ease-out;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.editorial-img-container:hover img {
+    transform: scale(1.02);
+}
+
+/* Article Reading Measure (DESIGN.md section 4) */
+.article-prose {
+    max-width: 68ch;
+    margin-left: auto;
+    margin-right: auto;
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.8;
+    color: #1F2937;
+}
+
+.article-prose p {
+    margin-bottom: 1.5rem;
+    overflow-wrap: anywhere;
+}
+
+.article-prose a,
+.article-prose h1,
+.article-prose h2,
+.article-prose h3,
+.article-prose h4 {
+    overflow-wrap: anywhere;
+}
+
+.article-prose h2 {
+    font-family: var(--font-serif);
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    line-height: 1.25;
+}
+
+.article-prose h3 {
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    font-weight: 600;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+}
+
+.article-prose ul, .article-prose ol {
+    margin-bottom: 1.5rem;
+    padding-left: 1.5rem;
+}
+
+.article-prose li {
+    margin-bottom: 0.5rem;
+}
+
+.article-prose blockquote {
+    border-left: 3px solid var(--vermilion);
+    margin: 2rem 0;
+    padding: 0.5rem 0 0.5rem 1.5rem;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.25rem;
+    color: var(--ink);
+}
+
+/* Editorial Form Elements (Sharp, 0 or 2px radius) */
+.editorial-input, .editorial-select, .editorial-textarea {
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    color: var(--ink);
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.editorial-input:focus, .editorial-select:focus, .editorial-textarea:focus {
+    border-color: var(--ink);
+    outline: none;
+    box-shadow: 0 0 0 1px var(--ink);
+}
+
+.editorial-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.625rem 1.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    border: 1px solid transparent;
+    transition: all 150ms ease;
+    min-height: 44px;
+}
+
+.editorial-btn-primary {
+    background-color: var(--ink);
+    color: #FAF9F6;
+    border-color: var(--ink);
+}
+
+.editorial-btn-primary:hover {
+    background-color: var(--vermilion);
+    border-color: var(--vermilion);
+    color: #FFFFFF;
+}
+
+.editorial-btn-secondary {
+    background-color: transparent;
+    color: var(--ink);
+    border-color: var(--border);
+}
+
+.editorial-btn-secondary:hover {
+    background-color: #F4F4F5;
+    border-color: var(--ink);
+    color: var(--ink);
+}
+
+.editorial-btn-danger {
+    background-color: #DC2626;
+    color: #FFFFFF;
+    border-color: #DC2626;
+}
+
+.editorial-btn-danger:hover {
+    background-color: #B91C1C;
+    border-color: #B91C1C;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

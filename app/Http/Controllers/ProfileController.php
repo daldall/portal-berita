@@ -1,46 +1,60 @@
 <?php
- namespace App\Http\Controllers;
- use Illuminate\Http\Request;
- use Illuminate\Support\Facades\Auth;
- use App\Models\Profile;
- use Illuminate\Support\Facades\File;
- class ProfileController extends Controller
- {
-                public function edit()
-                {
-                $id_user = Auth::id();
-                $profile = Profile::where('user_id', $id_user)->first();
-                return view('profile.edit', ['profile' => $profile]);
-                }
-                
-                public function update(Request $request, $id)
- {
-                    $request->validate([
-                    'age' => 'required',
-                    'bio' => 'required',
-                    'address' => 'required',
-                    'photo_profile' => 'mimes:jpg,jpeg,png|max:2048',
-                    ]);
 
-                        $profile = Profile::find($id);
-                        $profile->age = $request->input('age');
-                        $profile->bio = $request->input('bio');
-                        $profile->address = $request->input('address');
-                        if ($request->has('photo_profile')) {
-                            if ($profile->photo_profile != null) {
-                                $path = "uploads/profile/";
-                                File::delete($path . $profile->photo_profile);
-                                }
+namespace App\Http\Controllers;
 
-        $ImageName = time() . '.' .
-        $request->photo_profile->extension();
-        $request->photo_profile->move(public_path('uploads/profile/'),
-        $ImageName);
-        $profile->photo_profile = $ImageName;
+use App\Models\Profile;
+use App\Services\ImageService;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+
+class ProfileController extends Controller
+{
+    public function edit()
+    {
+        $user = Auth::user();
+        $profile = Profile::firstOrCreate(
+            ['user_id' => $user->id],
+            [
+                'age' => 25,
+                'bio' => 'Penulis dan kontributor berita teknologi.',
+                'address' => 'Indonesia',
+                'photo_profile' => 'default.png',
+            ]
+        );
+
+        return view('profile.edit', compact('profile', 'user'));
+    }
+
+    public function update(Request $request, $id)
+    {
+        $profile = Profile::where('id', $id)->where('user_id', Auth::id())->firstOrFail();
+
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'age' => 'required|integer|min:15|max:120',
+            'bio' => 'required|string|max:1000',
+            'address' => 'required|string|max:255',
+            'photo_profile' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:3072',
+        ]);
+
+        // Update user name
+        $user = Auth::user();
+        $user->name = $request->name;
+        $user->save();
+
+        $profile->age = $request->age;
+        $profile->bio = $request->bio;
+        $profile->address = $request->address;
+
+        if ($request->hasFile('photo_profile')) {
+            if ($profile->photo_profile && $profile->photo_profile !== 'default.png') {
+                ImageService::delete($profile->photo_profile, 'uploads/profile');
+            }
+            $profile->photo_profile = ImageService::uploadAsWebp($request->file('photo_profile'), 'uploads/profile');
         }
 
         $profile->save();
-        return redirect('/about')->with('success', 'Data Profile
-        berhasil Diupdate');
-        }
-        }
+
+        return redirect()->route('profile.edit')->with('success', 'Profil Anda berhasil diperbarui.');
+    }
+}

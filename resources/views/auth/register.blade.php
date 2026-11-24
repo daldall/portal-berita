@@ -1,78 +1,118 @@
 @extends('layouts.master')
 
+@section('title', 'Pendaftaran Akun Kontributor')
+
 @section('content')
-<div class="container paddding my-5">
-    <h1 class="text-primary my-2">Register</h1>
-    <form method="POST" action="{{ route('register') }}">
-        @csrf
-        <div class="form-group">
-            <label for="name">Name</label>
-            <input id="name" type="text" class="form-control" name="name" value="{{ old('name') }}" autocomplete="name" autofocus>
-            @error('name')
-                <span class="text-danger" role="alert">
-                    <strong>{{ $message }}</strong>
+<div class="max-w-lg mx-auto px-4 py-12">
+    <div class="bg-surface border border-hairline p-6 sm:p-8">
+        <div class="text-center pb-6 mb-6 border-b border-hairline">
+            <span class="font-mono text-xs uppercase tracking-widest text-vermilion font-semibold block mb-1">
+                Registrasi Kontributor
+            </span>
+            <h1 class="font-serif text-3xl font-bold text-ink">
+                Daftar Akun Baru
+            </h1>
+            <p class="font-sans text-xs text-slate mt-2 leading-relaxed">
+                Daftar untuk mulai menulis artikel berita, ikut diskusi komentar, dan menjadi kontributor terverifikasi.
+            </p>
+        </div>
+
+        @if($errors->any())
+            <div class="mb-6 p-4 bg-rose-50 border border-rose-200 text-rose-800 text-xs font-sans">
+                <span class="font-bold block mb-1">Mohon perbaiki data pendaftaran:</span>
+                <ul class="list-disc list-inside space-y-0.5">
+                    @foreach($errors->all() as $err)
+                        <li>{{ $err }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
+        <form method="POST" action="{{ route('register') }}" class="space-y-4">
+            @csrf
+
+            <div>
+                <label for="name" class="block font-mono text-xs uppercase tracking-wider text-ink font-semibold mb-1">
+                    Nama Lengkap *
+                </label>
+                <input id="name" type="text" name="name" value="{{ old('name') }}" required autofocus
+                       class="editorial-input @error('name') border-red-500 @enderror" placeholder="Nama Lengkap Anda">
+                @error('name')
+                    <p class="font-sans text-xs text-red-600 mt-1">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div>
+                <label for="email" class="block font-mono text-xs uppercase tracking-wider text-ink font-semibold mb-1">
+                    Alamat Surel *
+                </label>
+                <input id="email" type="email" name="email" value="{{ old('email') }}" required
+                       class="editorial-input @error('email') border-red-500 @enderror" placeholder="nama@domain.com">
+                @error('email')
+                    <p class="font-sans text-xs text-red-600 mt-1">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label for="password" class="block font-mono text-xs uppercase tracking-wider text-ink font-semibold mb-1">
+                        Kata Sandi *
+                    </label>
+                    <input id="password" type="password" name="password" required autocomplete="new-password"
+                           class="editorial-input @error('password') border-red-500 @enderror" placeholder="Min. 8 karakter">
+                    @error('password')
+                        <p class="font-sans text-xs text-red-600 mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div>
+                    <label for="password-confirm" class="block font-mono text-xs uppercase tracking-wider text-ink font-semibold mb-1">
+                        Ulangi Sandi *
+                    </label>
+                    <input id="password-confirm" type="password" name="password_confirmation" required autocomplete="new-password"
+                           class="editorial-input" placeholder="Ulangi kata sandi">
+                </div>
+            </div>
+
+            <!-- Optional Profile Details for Authors -->
+            <div class="pt-2 border-t border-hairline">
+                <span class="font-mono text-[11px] uppercase tracking-wider text-zinc block mb-2 font-semibold">
+                    Informasi Profil (Dapat Diisi Nanti)
                 </span>
-            @enderror
-        </div>
 
-        <div class="form-group">
-            <label for="email">Email</label>
-            <input id="email" type="email" class="form-control" name="email" value="{{ old('email') }}" autocomplete="email">
-            @error('email')
-                <span class="text-danger" role="alert">
-                    <strong>{{ $message }}</strong>
-                </span>
-            @enderror
-        </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                    <div>
+                        <label for="age" class="block font-mono text-[11px] text-zinc mb-1">Usia</label>
+                        <input id="age" type="number" name="age" value="{{ old('age') }}" min="12" max="120"
+                               class="editorial-input text-xs" placeholder="contoh: 24">
+                    </div>
+                    <div>
+                        <label for="address" class="block font-mono text-[11px] text-zinc mb-1">Domisili / Kota</label>
+                        <input id="address" type="text" name="address" value="{{ old('address') }}"
+                               class="editorial-input text-xs" placeholder="contoh: Jakarta">
+                    </div>
+                </div>
 
-        <div class="form-group">
-            <label for="password">Password</label>
-            <input id="password" type="password" class="form-control" name="password" autocomplete="new-password">
-            @error('password')
-                <span class="text-danger" role="alert">
-                    <strong>{{ $message }}</strong>
-                </span>
-            @enderror
-        </div>
+                <div>
+                    <label for="bio" class="block font-mono text-[11px] text-zinc mb-1">Biografi Singkat Penulis</label>
+                    <textarea id="bio" name="bio" rows="2"
+                              class="editorial-textarea text-xs" placeholder="Latar belakang atau fokus ketertarikan Anda...">{{ old('bio') }}</textarea>
+                </div>
+            </div>
 
-        <div class="form-group">
-            <label for="password-confirm">Confirm Password</label>
-            <input id="password-confirm" type="password" class="form-control" name="password_confirmation" autocomplete="new-password">
-        </div>
+            <div class="pt-3">
+                <button type="submit" class="editorial-btn editorial-btn-primary w-full">
+                    Selesaikan Pendaftaran
+                </button>
+            </div>
+        </form>
 
-        <div class="form-group">
-            <label for="age">Age</label>
-            <input id="age" type="text" class="form-control @error('age') is-invalid @enderror" name="age" value="{{ old('age') }}">
-            @error('age')
-                <span class="text-danger" role="alert">
-                    <strong>{{ $message }}</strong>
-                </span>
-            @enderror
+        <div class="mt-6 pt-6 border-t border-hairline text-center text-xs font-sans text-slate">
+            Sudah memiliki akun?
+            <a href="{{ route('login') }}" class="text-vermilion font-semibold hover:underline">
+                Masuk di Sini
+            </a>
         </div>
-
-        <div class="form-group">
-            <label for="address">Address</label>
-            <textarea name="address" class="form-control" id="address" cols="10" rows="5"></textarea>
-            @error('address')
-                <span class="text-danger" role="alert">
-                    <strong>{{ $message }}</strong>
-                </span>
-            @enderror
-        </div>
-
-        <div class="form-group">
-            <label for="bio">Bio</label>
-            <textarea name="bio" class="form-control" id="bio" cols="10" rows="5"></textarea>
-            @error('bio')
-                <span class="text-danger" role="alert">
-                    <strong>{{ $message }}</strong>
-                </span>
-            @enderror
-        </div>
-
-        <button type="submit" class="btn btn-primary btn-lg btn-block">
-            {{ __('Register') }}
-        </button>
-    </form>
+    </div>
 </div>
 @endsection

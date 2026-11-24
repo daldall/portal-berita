@@ -1,38 +1,24 @@
 @extends('layouts.master')
 
+@section('title', 'Tentang Kami')
+
 @section('content')
-<div class="container paddding" style="height: 80vh;">
-    @auth
-        @if (session('success'))
-            <div class="alert alert-success">
-                {{ session('success') }}
-            </div>
-        @endif
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <header class="border-b-2 border-ink pb-6 mb-8">
+        <span class="font-mono text-xs uppercase tracking-widest text-vermilion font-semibold block mb-1">
+            Informasi Resmi
+        </span>
+        <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-ink tracking-tight">
+            Tentang Tech Broadsheet
+        </h1>
+    </header>
 
-        <a href="/profile" class="btn btn-primary btn-lg my-5">Edit Profile</a>
+    <article class="article-prose bg-surface p-6 sm:p-10 border border-hairline">
+        <h2>Misi Jurnalistik Kami</h2>
+        <p>Tech Broadsheet didirikan sebagai ruang publikasi jurnalisme teknologi independen yang mengedepankan akurasi fakta, kedalaman teknis, dan verifikasi menyeluruh. Kami meliput perkembangan kecerdasan buatan, rekayasa perangkat lunak, sistem terbuka, dan semikonduktor tanpa retorika sensasional.</p>
 
-        <div class="row mx-0">
-            <div class="col-4">
-                @if ($profile->photo_profile)
-                    <img src="{{ asset('/uploads/profile/' . $profile->photo_profile) }}" class="rounded-circle" alt="Profile Photo" width="304" height="236">
-                @else
-                    <img src="https://dummyimage.com/480x320/000/fff" class="rounded-circle" alt="Profile Photo" width="304" height="236">
-                @endif
-            </div>
-
-            <div class="col-8">
-                <h1>
-                    {{ $profile->user->name }} ({{ $profile->age }}) - 
-                    <span class="text-info">{{ ucfirst($profile->user->role) }}</span>
-                </h1>
-                <small>{{ $profile->user->email }}</small>
-                <p>{{ $profile->bio }}</p>
-            </div>
-        </div>
-    @endauth
-
-    @guest
-       <h1>Belum login</h1>
-    @endguest
+        <h2>Standar Redaksi & Kredibilitas</h2>
+        <p>Setiap naskah yang diterbitkan melalui proses peninjauan fakta oleh tim redaksi kami. Penulis kami memiliki latar belakang praktisi dalam rekayasa perangkat lunak dan jurnalisme komputasi. Kami menolak publikasi berbayar tanpa penandaan eksplisit dan menjaga independensi penilaian produk secara utuh.</p>
+    </article>
 </div>
 @endsection
