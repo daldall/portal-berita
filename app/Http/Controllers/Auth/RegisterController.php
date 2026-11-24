@@ -77,6 +77,7 @@ class RegisterController extends Controller
         Profile::create([
             'bio' => !empty($data['bio']) ? trim($data['bio']) : 'Kontributor pembaca portal berita.',
             'address' => !empty($data['address']) ? trim($data['address']) : 'Indonesia',
+            'profession' => 'Kontributor Teknologi',
             'age' => !empty($data['age']) ? (int) $data['age'] : 25,
             'photo_profile' => 'default.png',
             'user_id' => $user->id,

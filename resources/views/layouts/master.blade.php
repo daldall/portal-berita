@@ -181,9 +181,9 @@
         </div>
 
         <!-- Horizontal Editorial Category Navigation -->
-        <nav class="border-t border-hairline hidden md:block" aria-label="Navigasi Kategori Utama">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <ul class="flex items-center space-x-6 overflow-x-auto py-2.5 font-mono text-xs tracking-wider uppercase font-semibold text-ink whitespace-nowrap scrollbar-none">
+        <nav id="desktop-category-nav" class="desktop-category-nav border-t border-hairline block" aria-label="Navigasi Kategori Utama">
+            <div class="nav-shell max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
+                <ul class="flex items-center space-x-4 sm:space-x-6 overflow-x-auto py-2 sm:py-2.5 font-mono text-[11px] sm:text-xs tracking-wider uppercase font-semibold text-ink whitespace-nowrap scrollbar-none px-2 sm:px-0">
                     <li class="flex-shrink-0">
                         <a href="{{ route('home') }}" class="hover:text-vermilion py-1 transition-colors {{ request()->routeIs('home') ? 'text-vermilion border-b-2 border-vermilion' : '' }}">
                             Semua Berita
@@ -364,6 +364,35 @@
                         closeNav();
                     }
                 });
+            }
+
+            const desktopNav = document.getElementById('desktop-category-nav');
+            if (desktopNav) {
+                const stickyStart = 180;
+                const navPlaceholder = document.createElement('div');
+                navPlaceholder.setAttribute('aria-hidden', 'true');
+                navPlaceholder.style.height = '0px';
+                desktopNav.insertAdjacentElement('afterend', navPlaceholder);
+
+                let pinned = false;
+
+                function syncStickyState() {
+                    const shouldPin = window.scrollY > stickyStart;
+                    if (shouldPin !== pinned) {
+                        pinned = shouldPin;
+                        desktopNav.classList.toggle('is-pinned', shouldPin);
+                    }
+
+                    if (pinned) {
+                        navPlaceholder.style.height = desktopNav.offsetHeight + 'px';
+                    } else {
+                        navPlaceholder.style.height = '0px';
+                    }
+                }
+
+                window.addEventListener('scroll', syncStickyState, { passive: true });
+                window.addEventListener('resize', syncStickyState);
+                syncStickyState();
             }
         })();
     </script>

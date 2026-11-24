@@ -18,6 +18,7 @@ class ProfileController extends Controller
                 'age' => 25,
                 'bio' => 'Penulis dan kontributor berita teknologi.',
                 'address' => 'Indonesia',
+                'profession' => 'Jurnalis Teknologi',
                 'photo_profile' => 'default.png',
             ]
         );
@@ -32,6 +33,7 @@ class ProfileController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'age' => 'required|integer|min:15|max:120',
+            'profession' => 'required|string|max:120',
             'bio' => 'required|string|max:1000',
             'address' => 'required|string|max:255',
             'photo_profile' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:3072',
@@ -43,6 +45,7 @@ class ProfileController extends Controller
         $user->save();
 
         $profile->age = $request->age;
+        $profile->profession = trim($request->profession);
         $profile->bio = $request->bio;
         $profile->address = $request->address;
 

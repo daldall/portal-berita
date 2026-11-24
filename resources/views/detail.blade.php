@@ -114,7 +114,7 @@
                         {{ $news->author?->name ?? 'Staf Redaksi' }}
                     </span>
                     <span class="font-mono text-xs text-zinc block">
-                        Jurnalis Teknologi & Investigasi Komputasi
+                        {{ $news->author?->profile?->profession ?? 'Jurnalis Teknologi & Investigasi Komputasi' }}
                     </span>
                 </div>
             </div>

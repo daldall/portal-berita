@@ -306,6 +306,57 @@ a:hover {
     border-color: #B91C1C;
 }
 
+/* Desktop category rail: sticky and animated while scrolling */
+.desktop-category-nav {
+    position: relative;
+    z-index: 35;
+    background-color: var(--surface);
+    transition: border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.desktop-category-nav .nav-shell {
+    transition: padding-top 180ms ease, padding-bottom 180ms ease;
+}
+
+.desktop-category-nav ul {
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+}
+
+.desktop-category-nav li {
+    scroll-snap-align: start;
+}
+
+.desktop-category-nav.is-pinned {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    border-bottom: 1px solid var(--border-dark);
+    box-shadow: 0 8px 18px rgba(18, 18, 18, 0.08);
+    animation: nav-pin-in 220ms ease-out;
+}
+
+@keyframes nav-pin-in {
+    from {
+        transform: translateY(-6px);
+        opacity: 0.9;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+    display: none;
+}
+
 /* Reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -313,5 +364,9 @@ a:hover {
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+    }
+
+    .desktop-category-nav.is-pinned {
+        animation: none;
     }
 }

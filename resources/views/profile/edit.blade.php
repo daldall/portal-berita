@@ -53,6 +53,14 @@
         </div>
 
         <div>
+            <label for="profession" class="block font-mono text-xs uppercase tracking-wider text-ink font-semibold mb-1">
+                Jabatan / Peran Penulis *
+            </label>
+            <input id="profession" type="text" name="profession" value="{{ old('profession', $profile->profession ?? 'Jurnalis Teknologi') }}" required
+                   class="editorial-input" placeholder="contoh: Jurnalis AI & Infrastruktur">
+        </div>
+
+        <div>
             <label for="bio" class="block font-mono text-xs uppercase tracking-wider text-ink font-semibold mb-1">
                 Biografi Singkat Penulis *
             </label>
